@@ -6,12 +6,12 @@ import { Prompt } from '../prompt.model'
   imports: [],
   templateUrl: './prompt-card.html',
   styleUrl: './prompt-card.scss',
+  standalone: true,
 })
 export class PromptCard {
-
   prompt = input.required<Prompt>()
 
   copyToClipboard() {
-    void navigator.clipboard.writeText(this.prompt().content);
+    void navigator.clipboard.writeText(this.prompt().content)
   }
 }

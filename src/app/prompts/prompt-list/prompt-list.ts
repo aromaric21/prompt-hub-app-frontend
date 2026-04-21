@@ -7,10 +7,10 @@ import { PromptCard } from '../prompt-card/prompt-card'
   imports: [PromptCard],
   templateUrl: './prompt-list.html',
   styleUrl: './prompt-list.scss',
+  standalone: true,
 })
 export class PromptList {
-
-  prompts = signal<Prompt[]>([]);
+  prompts = signal<Prompt[]>([])
 
   constructor() {
     this.prompts.set([
@@ -82,7 +82,6 @@ export class PromptList {
         },
         userVote: null,
       },
-    ]);
+    ])
   }
-
 }
