@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core'
+import { Component, inject, signal } from '@angular/core'
 import { PromptCard } from '../prompt-card/prompt-card'
 import { PromptService } from '../prompt-service'
+import { Prompt } from '../prompt.model'
 
 
 @Component({
@@ -14,5 +15,13 @@ export class PromptList {
 
   promptService = inject(PromptService);
 
-  prompts = this.promptService.getPrompts();
+  prompts= signal<Prompt[]>([]);
+
+  constructor() {
+    console.log('Constructor');
+    this.promptService.getPrompts().subscribe(prompts => {
+      console.log(prompts);
+      this.prompts.set(prompts);
+    });
+  }
 }
