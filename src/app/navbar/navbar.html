@@ -21,7 +21,7 @@
         <span class="text-sm text-color-secondary">{{currentUser.username}} connecté</span>
         <p-button
           severity="secondary"
-          routerLink="/auth"
+          (onClick)="logout()"
           label="Déconnexion"
           size="small"
         />

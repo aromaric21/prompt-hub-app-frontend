@@ -5,6 +5,8 @@ import { routes } from './app.routes'
 import { providePrimeNG } from 'primeng/config'
 import Aura from  '@primeuix/themes/aura'
 import { definePreset } from '@primeuix/themes'
+import { provideHttpClient, withInterceptors } from '@angular/common/http'
+import { authInterceptor } from './auth/auth-interceptor'
 
 
 const promptPreset = definePreset(Aura, {
@@ -28,6 +30,7 @@ const promptPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(withInterceptors([authInterceptor])),
     providePrimeNG({
       theme: {
         preset: promptPreset,
