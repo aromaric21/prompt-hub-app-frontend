@@ -32,6 +32,11 @@
       "id": 1,
       "username": "Système",
       "passwordHash": "$2b$10$placeholder.no.login.system.user.xYz123456789"
+    },
+    {
+      "id": 4,
+      "username": "Romaric",
+      "passwordHash": "$2b$10$krr7iKiyqGIArQ7LTooy3ONN44p0ftgBYUbrg1gwVv6ctyAHCu042"
     }
   ],
   "prompts": [
@@ -41,7 +46,7 @@
       "content": "Écris un post LinkedIn court (150–200 mots) qui :\n\n- commence par une accroche question ou chiffre\n- partage une idée concrète ou une leçon apprise\n- se termine par un call-to-action (question ou invitation à commenter)\n\nTon professionnel mais humain.",
       "categoryId": 2,
       "userId": 2,
-      "score": 1,
+      "score": 2,
       "createdAt": "2025-01-20T14:30:00.000Z"
     },
     {
@@ -50,7 +55,7 @@
       "content": "Rédige une introduction d'article de blog (2–3 paragraphes) optimisée SEO :\n\n- inclure le mot-clé principal dans le premier paragraphe\n- poser le problème du lecteur\n- annoncer ce que l'article va apporter\n\nTon clair et direct.",
       "categoryId": 3,
       "userId": 2,
-      "score": 0,
+      "score": 1,
       "createdAt": "2025-01-25T09:15:00.000Z"
     },
     {
@@ -59,7 +64,7 @@
       "content": "Crée une image avec :\n\n- un sujet principal bien défini\n- un style artistique cohérent (ex. aquarelle, pixel art, photoréaliste)\n- une composition équilibrée\n- des couleurs harmonieuses\n\nÉviter le texte dans l'image.",
       "categoryId": 1,
       "userId": 3,
-      "score": 0,
+      "score": 1,
       "createdAt": "2025-01-28T11:00:00.000Z"
     },
     {
@@ -68,14 +73,57 @@
       "content": "Génère un court commentaire (1–2 lignes) en anglais pour une fonction :\n\n- décrire l'intention (what/why), pas le détail d'implémentation\n- style JSDoc ou docstring selon la langue.",
       "categoryId": 4,
       "userId": 3,
-      "score": 0,
+      "score": 1,
       "createdAt": "2025-02-01T08:45:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Prompt de test",
+      "content": "C'est un test de prompt...authentifié",
+      "categoryId": 4,
+      "userId": 4,
+      "score": 1,
+      "createdAt": "2026-04-23T16:47:27.117Z"
+    },
+    {
+      "id": 7,
+      "title": "Test de prompt",
+      "content": "test d'ajout de prompt avec message de succès",
+      "categoryId": 4,
+      "userId": 4,
+      "score": 0,
+      "createdAt": "2026-04-24T11:57:26.661Z"
     }
   ],
   "votes": [
     {
       "promptId": 2,
       "userId": 2,
+      "type": "up"
+    },
+    {
+      "promptId": 3,
+      "userId": 4,
+      "type": "up"
+    },
+    {
+      "promptId": 6,
+      "userId": 4,
+      "type": "up"
+    },
+    {
+      "promptId": 4,
+      "userId": 4,
+      "type": "up"
+    },
+    {
+      "promptId": 5,
+      "userId": 4,
+      "type": "up"
+    },
+    {
+      "promptId": 2,
+      "userId": 4,
       "type": "up"
     }
   ]
