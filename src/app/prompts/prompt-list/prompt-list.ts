@@ -1,27 +1,25 @@
 import { Component, inject, signal } from '@angular/core'
 import { PromptCard } from '../prompt-card/prompt-card'
 import { PromptService } from '../prompt-service'
-import { Prompt } from '../prompt.model'
+
+import { toSignal } from '@angular/core/rxjs-interop'
+import { tap } from 'rxjs'
+import { ProgressSpinner } from 'primeng/progressspinner'
 
 
 @Component({
   selector: 'app-prompt-list',
-  imports: [PromptCard],
+  imports: [PromptCard, ProgressSpinner],
   templateUrl: './prompt-list.html',
   styleUrl: './prompt-list.scss',
   standalone: true,
 })
 export class PromptList {
+  promptService = inject(PromptService)
 
-  promptService = inject(PromptService);
+  loading = signal(true)
 
-  prompts= signal<Prompt[]>([]);
-
-  constructor() {
-    console.log('Constructor');
-    this.promptService.getPrompts().subscribe(prompts => {
-      console.log(prompts);
-      this.prompts.set(prompts);
-    });
-  }
+  prompts = toSignal(this.promptService.getPrompts().pipe(tap(() => this.loading.set(false))), {
+    initialValue: [],
+  })
 }

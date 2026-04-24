@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal } from '@angular/core'
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core'
 import { Prompt } from '../prompt.model'
 import { ButtonModule } from 'primeng/button'
 import { TagModule } from 'primeng/tag'
@@ -25,6 +25,7 @@ export class PromptCard {
   authService = inject(AuthService)
   prompt = input.required<Prompt>()
 
+  voting = signal(false);
   score = linkedSignal(() => this.prompt().score)
   userVote = linkedSignal(() => (
     this.authService.currentUser() ? this.prompt().userVote:null))
@@ -58,9 +59,11 @@ export class PromptCard {
       void this.router.navigate(['/auth']);
       return
     }
+    this.voting.set(true);
     this.promptService.upvotePrompt(this.prompt().id).subscribe(updatedPrompt => {
       this.score.set(updatedPrompt.score);
       this.userVote.set(updatedPrompt.userVote);
+      this.voting.set(false);
       })
   }
 
@@ -69,9 +72,11 @@ export class PromptCard {
       void this.router.navigate(['/auth']);
       return
     }
+    this.voting.set(true);
     this.promptService.downvotePrompt(this.prompt().id).subscribe(updatedPrompt => {
-      this.score.set(updatedPrompt.score)
-      this.userVote.set(updatedPrompt.userVote)
+      this.score.set(updatedPrompt.score);
+      this.userVote.set(updatedPrompt.userVote);
+      this.voting.set(false);
     })
   }
 }

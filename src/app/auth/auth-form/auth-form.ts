@@ -6,6 +6,7 @@ import { InputText } from 'primeng/inputtext'
 import { Password } from 'primeng/password'
 import { AuthService } from '../auth-service'
 import { Router } from '@angular/router'
+import { MessageService } from 'primeng/api'
 
 @Component({
   selector: 'app-auth-form',
@@ -15,9 +16,12 @@ import { Router } from '@angular/router'
 })
 export class AuthForm {
 
+  messageService = inject(MessageService);
   authService = inject(AuthService);
   router = inject(Router);
-  mode = signal<'login' | 'register'>('login')
+  mode = signal<'login' | 'register'>('login');
+
+  submitting = signal(false);
 
   form = new FormGroup({
     username: new FormControl('', {
@@ -40,6 +44,7 @@ export class AuthForm {
     if (this.form.invalid) return
 
     const { username, password } = this.form.getRawValue()
+    this.submitting.set(true)
     if (this.mode() === 'login') {
       this.login(username, password)
     } else {
@@ -48,14 +53,26 @@ export class AuthForm {
   }
 
   login(username: string, password: string) {
-    this.authService.login(username, password).subscribe(() => {
-      void this.router.navigate(['/'])
+    this.authService.login(username, password).subscribe({
+      next: () => {
+        this.submitting.set(false)
+        void this.router.navigate(['/'])
+      },
+      error: () => {
+        this.submitting.set(false)
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Erreur',
+          detail: 'Connection impossible, réessayez.'
+        })
+      }
     });
   }
 
   register(username: string, password: string) {
     this.authService.register(username, password).subscribe(() => {
       void this.router.navigate(['/'])
+      this.submitting.set(false);
     });
   }
 }

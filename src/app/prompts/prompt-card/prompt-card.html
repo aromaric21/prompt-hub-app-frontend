@@ -20,6 +20,7 @@
     <p-tag [value]="prompt().category.name" severity="secondary"/>
     <div class="flex gap-2 align-items-center">
       <p-button
+        [loading]="voting()"
         (onClick)="upvote()"
         [severity]="userVote() === 'up' ? 'primary' : 'secondary'"
         icon="pi pi-thumbs-up"
@@ -27,6 +28,7 @@
       />
       <span>{{ score() }}</span>
       <p-button
+        [loading]="voting()"
         (onClick)="downvote()"
         [severity]="userVote() === 'down' ? 'primary' : 'secondary'"
         icon="pi pi-thumbs-down"

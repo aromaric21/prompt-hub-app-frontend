@@ -17,6 +17,7 @@ export class Navbar {
 
   readonly DARK_MODE_KEY = 'dark_mode';
   isDark = signal(localStorage.getItem(this.DARK_MODE_KEY) === 'true');
+  loggingOut = signal(false);
 
   constructor() {
     effect(() => {
@@ -31,8 +32,10 @@ export class Navbar {
   }*/
 
   logout(){
+    this.loggingOut.set(true);
     this.authService.logout().subscribe(() => {
       void this.router.navigate(['/']);
+      this.loggingOut.set(false);
     });
   }
 
