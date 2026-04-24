@@ -5,9 +5,9 @@ import { AuthForm } from './auth/auth-form/auth-form'
 import { authGuard } from './auth/auth-guard'
 
 export const routes: Routes = [
+  { path: 'auth', component: AuthForm },
   { path: '', redirectTo: 'prompts', pathMatch: 'full'},
-  { path: 'auth', component: AuthForm},
-  { path: 'prompts', component: PromptList},
-  { path: 'prompts/create', component: PromptForm, canActivate: [authGuard]},
-  { path: 'prompts/:promptId/edit', component: PromptForm, canActivate: [authGuard]},
+  { path: 'prompts', component: PromptList },
+  { path: 'prompts/create', component: PromptForm, canActivate: [authGuard] },
+  { path: 'prompts/:promptId/edit', component: PromptForm, canActivate: [authGuard] },
 ]
