@@ -1,11 +1,12 @@
-import { Component, computed, inject, input } from '@angular/core'
+import { Component, computed, inject, input, linkedSignal } from '@angular/core'
 import { Prompt } from '../prompt.model'
 import { ButtonModule } from 'primeng/button'
 import { TagModule } from 'primeng/tag'
 import { CardModule } from 'primeng/card'
 import { TextareaModule } from 'primeng/textarea'
-import { RouterLink } from '@angular/router'
+import { Router, RouterLink } from '@angular/router'
 import { AuthService } from '../../auth/auth-service'
+import { PromptService } from '../prompt-service'
 
 @Component({
   selector: 'app-prompt-card',
@@ -16,8 +17,14 @@ import { AuthService } from '../../auth/auth-service'
 })
 export class PromptCard {
 
+  router = inject(Router);
+  promptService = inject(PromptService);
   authService = inject(AuthService)
   prompt = input.required<Prompt>()
+
+  score = linkedSignal(() => this.prompt().score)
+  userVote = linkedSignal(() => (
+    this.authService.currentUser() ? this.prompt().userVote:null))
 
   canEdit = computed(() => {
     const currentUser = this.authService.currentUser();
@@ -26,5 +33,27 @@ export class PromptCard {
 
   copyToClipboard() {
     void navigator.clipboard.writeText(this.prompt().content)
+  }
+
+  upvote(){
+    if (!this.authService.currentUser()) {
+      void this.router.navigate(['/auth']);
+      return
+    }
+    this.promptService.upvotePrompt(this.prompt().id).subscribe(updatedPrompt => {
+      this.score.set(updatedPrompt.score);
+      this.userVote.set(updatedPrompt.userVote);
+      })
+  }
+
+  downvote(){
+    if (!this.authService.currentUser()) {
+      void this.router.navigate(['/auth']);
+      return
+    }
+    this.promptService.downvotePrompt(this.prompt().id).subscribe(updatedPrompt => {
+      this.score.set(updatedPrompt.score)
+      this.userVote.set(updatedPrompt.userVote)
+    })
   }
 }
