@@ -7,6 +7,8 @@ import { TextareaModule } from 'primeng/textarea'
 import { Router, RouterLink } from '@angular/router'
 import { AuthService } from '../../auth/auth-service'
 import { PromptService } from '../prompt-service'
+import { MessageService } from 'primeng/api'
+import { from } from 'rxjs'
 
 @Component({
   selector: 'app-prompt-card',
@@ -17,6 +19,7 @@ import { PromptService } from '../prompt-service'
 })
 export class PromptCard {
 
+  messageService = inject(MessageService);
   router = inject(Router);
   promptService = inject(PromptService);
   authService = inject(AuthService)
@@ -32,7 +35,22 @@ export class PromptCard {
   })
 
   copyToClipboard() {
-    void navigator.clipboard.writeText(this.prompt().content)
+    from(navigator.clipboard.writeText(this.prompt().content)).subscribe({
+      next: () => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Copié!',
+          detail: 'Prompt copié dans le presse-papier',
+        })
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Erreur',
+          detail: 'Impossible de copier le prompt',
+        })
+      },
+    })
   }
 
   upvote(){
